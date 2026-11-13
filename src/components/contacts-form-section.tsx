@@ -11,28 +11,19 @@ type ContactsFormSectionProps = {
 function SocialIcon({ label }: { label: string }) {
   const common = "h-4 w-4 text-[#2a2420]/70";
 
-  switch (label) {
-    case "Instagram":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={common} aria-hidden>
-          <rect x="4" y="4" width="16" height="16" rx="4" />
-          <circle cx="12" cy="12" r="3.5" />
-          <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "Telegram":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={common} aria-hidden>
-          <path d="M5 12l12-5-3 11-3-4-5 2 3-4-9 0z" />
-        </svg>
-      );
-    default:
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={common} aria-hidden>
-          <path d="M6 18h4l8-12H10L6 18z" />
-        </svg>
-      );
+  if (label === "Telegram") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={common} aria-hidden>
+        <path d="M5 12l12-5-3 11-3-4-5 2 3-4-9 0z" />
+      </svg>
+    );
   }
+
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={common} aria-hidden>
+      <path d="M6 18h4l8-12H10L6 18z" />
+    </svg>
+  );
 }
 
 const fieldClassName =
@@ -61,7 +52,6 @@ export async function ContactsFormSection({ consultationImageSrc }: ContactsForm
                     <SocialIcon label={social.label} />
                     <span className="flex-1 text-[15px] text-[#151210] md:text-base">
                       {social.label}
-                      {social.label === "Instagram" ? "*" : null}
                     </span>
                     <span className="text-sm text-[#2a2420]/45 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-[#2a2420]/70">
                       →
@@ -103,18 +93,31 @@ export async function ContactsFormSection({ consultationImageSrc }: ContactsForm
               className={`${fieldClassName} resize-none`}
             />
             <div className="space-y-4 pt-2">
+              <label className="flex cursor-pointer items-start gap-3 text-[12px] leading-relaxed text-[#2a2420]/65">
+                <input
+                  type="checkbox"
+                  name="privacy_consent"
+                  value="1"
+                  required
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#4d131a]"
+                />
+                <span>
+                  Я согласен(а) с{" "}
+                  <Link
+                    href="/privacy"
+                    className="underline underline-offset-2 transition-colors hover:text-[#2a2420]/85"
+                  >
+                    политикой конфиденциальности
+                  </Link>{" "}
+                  и даю согласие на обработку персональных данных
+                </span>
+              </label>
               <button
                 type="submit"
                 className="w-full bg-[#4d131a] px-6 py-4 text-[11px] font-medium uppercase tracking-[0.24em] text-[#f5f1eb] transition-colors duration-300 hover:bg-[#3d0d0a] md:text-xs"
               >
                 Отправить сообщение
               </button>
-              <p className="text-[12px] leading-relaxed text-[#2a2420]/55">
-                Нажимая кнопку, вы соглашаетесь с{" "}
-                <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-[#2a2420]/75">
-                  политикой конфиденциальности
-                </Link>
-              </p>
             </div>
           </form>
         </div>

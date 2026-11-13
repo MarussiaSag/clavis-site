@@ -19,11 +19,9 @@ export type SiteContact = {
     weekend: string;
   };
   socialLinks: SocialLinkItem[];
-  instagramFootnote: string;
 };
 
 export const SITE_SOCIAL_LINK_DEFAULTS: SocialLinkItem[] = [
-  { label: "Instagram", href: "https://www.instagram.com/clavis__design" },
   { label: "Telegram", href: "https://t.me/" },
 ];
 
@@ -42,18 +40,12 @@ export const SITE_CONTACT_DEFAULTS: Omit<SiteContact, "socialLinks"> & {
     weekend: "Сб – Вс по предварительной договоренности",
   },
   socialLinks: SITE_SOCIAL_LINK_DEFAULTS,
-  instagramFootnote: "тут будет описание небольшое",
 };
 
 export function phoneToTelHref(phone: string) {
   const digits = phone.replace(/[^\d+]/g, "");
   if (!digits) return "tel:";
   return digits.startsWith("+") || digits.startsWith("tel:") ? `tel:${digits.replace(/^tel:/, "")}` : `tel:+${digits}`;
-}
-
-export function getInstagramHref(contact: SiteContact) {
-  const link = contact.socialLinks.find((item) => item.label.toLowerCase() === "instagram");
-  return link?.href ?? "";
 }
 
 export function getTelegramHref(contact: SiteContact) {
@@ -90,7 +82,6 @@ export async function ensureSiteSettings() {
       tagline: d.tagline,
       hoursWeekdays: d.workingHours.weekdays,
       hoursWeekend: d.workingHours.weekend,
-      instagramFootnote: d.instagramFootnote,
     },
     update: {},
   });
@@ -146,7 +137,6 @@ export async function getSiteContact(): Promise<SiteContact> {
         label: item.label,
         href: item.href,
       })),
-      instagramFootnote: row.instagramFootnote,
     };
   } catch (error) {
     // Build/prerender can run before migrate or with a different SQLite file.

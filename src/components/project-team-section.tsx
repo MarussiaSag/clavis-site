@@ -3,7 +3,7 @@ import type { ProjectTeamMemberContent } from "@/lib/project-content";
 
 type ProjectTeamSectionProps = {
   team: ProjectTeamMemberContent[];
-  instagramHref?: string | null;
+  telegramHref?: string | null;
 };
 
 const TEAM_FALLBACK: ProjectTeamMemberContent[] = [
@@ -13,17 +13,27 @@ const TEAM_FALLBACK: ProjectTeamMemberContent[] = [
   { role: "Фотограф", name: "Anton Licht" },
 ];
 
-function InstagramGlyph({ className }: { className?: string }) {
+function TelegramGlyph({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="currentColor" strokeWidth="1.25" />
-      <circle cx="12" cy="12" r="4.1" stroke="currentColor" strokeWidth="1.25" />
-      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" />
+      <path
+        d="M20.6 3.9 3.7 10.4c-1.2.5-1.1 1.6-.2 2l4.3 1.3 1.7 5.2c.2.7.4 1 1 1 .5 0 .8-.2 1.1-.5l2.5-2.4 4.6 3.4c.8.5 1.5.2 1.7-.8L21.9 5c.3-1.2-.4-1.7-1.3-1.1Z"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m9.2 13.6 8.3-5.2c.4-.2.7 0 .4.3l-6.7 6.4-.3 3"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
-export function ProjectTeamSection({ team: teamProp, instagramHref }: ProjectTeamSectionProps) {
+export function ProjectTeamSection({ team: teamProp, telegramHref }: ProjectTeamSectionProps) {
   const team = teamProp.length > 0 ? teamProp : TEAM_FALLBACK;
 
   return (
@@ -45,15 +55,15 @@ export function ProjectTeamSection({ team: teamProp, instagramHref }: ProjectTea
         ))}
       </ul>
 
-      {instagramHref ? (
+      {telegramHref ? (
         <a
-          href={instagramHref}
+          href={telegramHref}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="group relative mt-6 flex min-h-[220px] flex-col overflow-hidden rounded-md md:mt-8 md:min-h-[240px] lg:mt-10"
         >
           <Image
-            src="/instbg.png"
+            src="/social-cta-bg.png"
             alt=""
             fill
             sizes="(max-width: 768px) 100vw, 45vw"
@@ -75,7 +85,7 @@ export function ProjectTeamSection({ team: teamProp, instagramHref }: ProjectTea
 
             <div className="mt-6 flex items-end justify-between gap-4">
               <span className="inline-flex w-fit items-center gap-3 border-b border-[#2c2826] pb-1.5 text-[9px] font-medium uppercase tracking-[0.2em] text-[#2c2826] transition-opacity duration-300 group-hover:opacity-70 md:text-[10px]">
-                Смотреть в Instagram*
+                Написать в Telegram
                 <svg aria-hidden viewBox="0 0 48 10" className="h-2.5 w-12 shrink-0" fill="none">
                   <path
                     d="M0 5h44.5M41.5 2l4 3-4 3"
@@ -90,7 +100,7 @@ export function ProjectTeamSection({ team: teamProp, instagramHref }: ProjectTea
                 aria-hidden
                 className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#2c2826]/80 text-[#2c2826] transition-transform duration-300 group-hover:scale-105"
               >
-                <InstagramGlyph className="h-5 w-5" />
+                <TelegramGlyph className="h-5 w-5" />
               </span>
             </div>
           </div>

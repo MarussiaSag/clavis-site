@@ -75,7 +75,6 @@ export async function SiteFooter() {
                       className="text-[#c8bcb2] transition-colors hover:text-[#f8f5f1]"
                     >
                       {social.label}
-                      {social.label.toLowerCase() === "instagram" ? "*" : null}
                     </a>
                   ))}
                 </div>
@@ -87,10 +86,7 @@ export async function SiteFooter() {
 
       <div className="border-t border-[#5c2a2e]">
         <div className="mx-auto w-full max-w-[1180px] px-6 py-6 md:px-10">
-          <p className="text-[11px] leading-relaxed text-[#8a7f76] md:text-[12px]">
-            * — {contact.instagramFootnote}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-5 text-[12px] text-[#a38d83] md:mt-5 md:gap-8 md:text-[13px]">
+          <div className="flex flex-wrap gap-5 text-[12px] text-[#a38d83] md:gap-8 md:text-[13px]">
             <Link href="/privacy" className="transition-colors duration-300 hover:text-[#f8f5f1]">
               Политика конфиденциальности
             </Link>

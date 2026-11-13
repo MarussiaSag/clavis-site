@@ -7,7 +7,7 @@ type ProjectMiniDescriptionProps = {
   project: Project;
   imageSrc: string;
   team: ProjectTeamMemberContent[];
-  instagramHref?: string | null;
+  telegramHref?: string | null;
 };
 
 const FALLBACK_SUMMARY =
@@ -17,7 +17,7 @@ export function ProjectMiniDescription({
   project,
   imageSrc,
   team,
-  instagramHref,
+  telegramHref,
 }: ProjectMiniDescriptionProps) {
   const summary = project.aboutSummary?.trim() || FALLBACK_SUMMARY;
 
@@ -38,7 +38,7 @@ export function ProjectMiniDescription({
                 {summary}
               </p>
             </div>
-            <ProjectTeamSection team={team} instagramHref={instagramHref} />
+            <ProjectTeamSection team={team} telegramHref={telegramHref} />
           </div>
 
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#e8e2dc] md:aspect-auto md:h-full">

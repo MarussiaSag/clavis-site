@@ -27,7 +27,6 @@ const EXPECTED_SITE_SETTINGS_FIELDS = [
   "tagline",
   "hoursWeekdays",
   "hoursWeekend",
-  "instagramFootnote",
   "updatedAt",
 ].join(",");
 

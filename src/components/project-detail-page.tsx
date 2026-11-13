@@ -9,7 +9,7 @@ import { ProjectSectionNav } from "@/components/project-section-nav";
 import { ProjectVirtualTour } from "@/components/project-virtual-tour";
 import { SiteHeader } from "@/components/site-header";
 import { parseMaterialsBlock, parseRooms, parseTeam } from "@/lib/project-content";
-import { getInstagramHref, getSiteContact } from "@/lib/site-contact";
+import { getSiteContact, getTelegramHref } from "@/lib/site-contact";
 import { getSiteImage } from "@/lib/site-images";
 
 type ProjectDetailPageProps = {
@@ -68,7 +68,7 @@ function NextProjectHero({ project }: { project: Project }) {
 
 export async function ProjectDetailPage({ project, gallery, nextProject }: ProjectDetailPageProps) {
   const contact = await getSiteContact();
-  const instagramHref = getInstagramHref(contact);
+  const telegramHref = getTelegramHref(contact);
   const consultationImageSrc = await getSiteImage("contacts.form");
   const heroImage = gallery[0] ?? project.coverImage;
   const aboutImage = project.aboutImage?.trim() || gallery[1] || gallery[0] || project.coverImage;
@@ -135,14 +135,14 @@ export async function ProjectDetailPage({ project, gallery, nextProject }: Proje
           </div>
 
           <div className="px-6 pb-8 md:px-10 md:pb-10 lg:px-12 lg:pb-12">
-            {instagramHref ? (
+            {telegramHref ? (
               <a
-                href={instagramHref}
+                href={telegramHref}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-white/55 transition-colors duration-300 hover:text-white md:text-xs"
               >
-                Instagram студии*
+                Telegram студии
                 <span aria-hidden className="text-[13px] leading-none">
                   ↗
                 </span>
@@ -186,7 +186,7 @@ export async function ProjectDetailPage({ project, gallery, nextProject }: Proje
         project={project}
         imageSrc={aboutImage}
         team={team}
-        instagramHref={instagramHref}
+        telegramHref={telegramHref}
       />
 
       <ProjectRoomsSection rooms={rooms} gallery={gallery} title={project.title} />

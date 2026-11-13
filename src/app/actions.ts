@@ -20,8 +20,13 @@ export async function createInquiry(formData: FormData) {
   const message = String(formData.get("message") ?? "").trim();
   const honeypot = String(formData.get("company") ?? "");
   const formTs = String(formData.get("form_ts") ?? "");
+  const privacyConsent = String(formData.get("privacy_consent") ?? "");
 
   if (!name || !email || !message) {
+    return;
+  }
+
+  if (privacyConsent !== "1") {
     return;
   }
 
@@ -264,7 +269,6 @@ export async function saveSiteBasicsAction(
     const tagline = String(formData.get("tagline") ?? "").trim();
     const hoursWeekdays = String(formData.get("hoursWeekdays") ?? "").trim();
     const hoursWeekend = String(formData.get("hoursWeekend") ?? "").trim();
-    const instagramFootnote = String(formData.get("instagramFootnote") ?? "").trim();
 
     if (
       !city ||
@@ -274,8 +278,7 @@ export async function saveSiteBasicsAction(
       !email ||
       !tagline ||
       !hoursWeekdays ||
-      !hoursWeekend ||
-      !instagramFootnote
+      !hoursWeekend
     ) {
       return { error: "Заполните все обязательные поля." };
     }
@@ -319,7 +322,6 @@ export async function saveSiteBasicsAction(
           tagline,
           hoursWeekdays,
           hoursWeekend,
-          instagramFootnote,
         },
         create: {
           id: 1,
@@ -332,7 +334,6 @@ export async function saveSiteBasicsAction(
           tagline,
           hoursWeekdays,
           hoursWeekend,
-          instagramFootnote,
         },
       });
 

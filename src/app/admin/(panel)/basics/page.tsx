@@ -21,7 +21,6 @@ export default async function AdminBasicsPage() {
           tagline: contact.tagline,
           hoursWeekdays: contact.workingHours.weekdays,
           hoursWeekend: contact.workingHours.weekend,
-          instagramFootnote: contact.instagramFootnote,
           socialLinks: contact.socialLinks,
         }}
       />

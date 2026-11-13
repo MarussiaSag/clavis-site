@@ -17,7 +17,6 @@ type BasicsFormProps = {
     tagline: string;
     hoursWeekdays: string;
     hoursWeekend: string;
-    instagramFootnote: string;
     socialLinks: SocialLinkItem[];
   };
 };
@@ -126,15 +125,6 @@ export function AdminSiteBasicsForm({ initial }: BasicsFormProps) {
               className="border border-[#a38d83] bg-[#e7d8d1] px-4 py-3"
             />
           </label>
-          <label className="grid gap-2">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#6a6a6a]">Сноска к Instagram (*)</span>
-            <input
-              name="instagramFootnote"
-              defaultValue={initial.instagramFootnote}
-              required
-              className="border border-[#a38d83] bg-[#e7d8d1] px-4 py-3"
-            />
-          </label>
         </div>
       </section>
 
@@ -168,7 +158,7 @@ export function AdminSiteBasicsForm({ initial }: BasicsFormProps) {
                     );
                   }}
                   required
-                  placeholder="Instagram"
+                  placeholder="Telegram"
                   className="border border-[#a38d83] bg-[#e7d8d1] px-4 py-3"
                 />
               </label>

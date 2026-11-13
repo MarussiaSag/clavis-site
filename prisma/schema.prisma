@@ -23,7 +23,6 @@ model SiteSettings {
   tagline           String
   hoursWeekdays     String
   hoursWeekend      String
-  instagramFootnote String
   updatedAt         DateTime @updatedAt
 }
 
