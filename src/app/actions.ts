@@ -480,6 +480,109 @@ export async function saveAboutStudioPeopleAction(
   }
 }
 
+export type SaveHomeProcessState = { error?: string; ok?: boolean } | null;
+
+export async function saveHomeProcessAction(
+  _prev: SaveHomeProcessState,
+  formData: FormData,
+): Promise<SaveHomeProcessState> {
+  try {
+    await requireAdmin();
+
+    const { HOME_PROCESS_STEP_COUNT, ensureHomeProcess } = await import("@/lib/home-process");
+    const { saveUploadedSiteImage } = await import("@/lib/site-image-files");
+
+    await ensureHomeProcess();
+
+    const intro = String(formData.get("intro") ?? "").trim();
+    if (!intro) {
+      return { error: "Заполните текст вступления." };
+    }
+
+    const count = Number(formData.get("count") ?? 0);
+    if (!Number.isFinite(count) || count !== HOME_PROCESS_STEP_COUNT) {
+      return { error: `Нужно ровно ${HOME_PROCESS_STEP_COUNT} этапов.` };
+    }
+
+    const steps: { id?: number; title: string; description: string; image: string }[] = [];
+
+    for (let i = 0; i < count; i += 1) {
+      const title = String(formData.get(`title_${i}`) ?? "").trim();
+      const description = String(formData.get(`description_${i}`) ?? "").trim();
+      const idRaw = String(formData.get(`id_${i}`) ?? "").trim();
+      const id = idRaw ? Number(idRaw) : undefined;
+      const existingUrl = String(formData.get(`imageUrl_${i}`) ?? "").trim();
+      const fileRaw = formData.get(`imageFile_${i}`);
+      const file = fileRaw instanceof File && fileRaw.size > 0 ? fileRaw : null;
+
+      if (!title || !description) {
+        return { error: `Заполните название и описание для этапа ${i + 1}.` };
+      }
+
+      const saved = await saveUploadedSiteImage(`home-process-${i + 1}`, file, existingUrl || null);
+      if (!saved.ok) {
+        return { error: `Этап ${i + 1}: ${saved.message}` };
+      }
+
+      steps.push({
+        id: Number.isFinite(id) && id! > 0 ? id : undefined,
+        title,
+        description,
+        image: saved.url,
+      });
+    }
+
+    const keepIds = steps.map((item) => item.id).filter((id): id is number => id != null);
+
+    await prisma.$transaction(async (tx) => {
+      await tx.homeProcessSettings.upsert({
+        where: { id: 1 },
+        create: { id: 1, intro },
+        update: { intro },
+      });
+
+      if (keepIds.length > 0) {
+        await tx.homeProcessStep.deleteMany({ where: { id: { notIn: keepIds } } });
+      } else {
+        await tx.homeProcessStep.deleteMany();
+      }
+
+      for (let i = 0; i < steps.length; i += 1) {
+        const item = steps[i];
+        if (item.id != null) {
+          await tx.homeProcessStep.update({
+            where: { id: item.id },
+            data: {
+              title: item.title,
+              description: item.description,
+              image: item.image,
+              sortOrder: i,
+            },
+          });
+        } else {
+          await tx.homeProcessStep.create({
+            data: {
+              title: item.title,
+              description: item.description,
+              image: item.image,
+              sortOrder: i,
+            },
+          });
+        }
+      }
+    });
+
+    revalidatePath("/");
+    revalidatePath("/admin/process");
+    return { ok: true };
+  } catch (error) {
+    console.error("[saveHomeProcessAction]", error);
+    return {
+      error: error instanceof Error ? error.message : "Не удалось сохранить процесс работы.",
+    };
+  }
+}
+
 export type SaveSiteImagesState = { error?: string; ok?: boolean } | null;
 
 export async function saveSiteImagesAction(

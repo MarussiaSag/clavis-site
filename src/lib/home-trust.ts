@@ -1,19 +1,20 @@
-/** Данные полосы доверия и публикации на главной. */
+/** Издания для полосы «О нас пишут» на главной. */
 
-export const HOME_TRUST_CLIENTS = [
-  { name: "Нордвуд", src: "/logos/clients/nordwood.svg" },
-  { name: "Вольта", src: "/logos/clients/volta.svg" },
-  { name: "Stone Lab", src: "/logos/clients/stone-lab.svg" },
-  { name: "LINEA", src: "/logos/clients/linea.svg" },
-] as const;
+export type HomePressOutlet = {
+  id: string;
+  name: string;
+  href: string;
+};
 
-export const HOME_PRESS_FEATURE = {
-  publication: "Marie Claire Maison",
-  issue: "Июль 2026",
-  title:
-    "«Плотное, темное, немного дерзкое и при этом очень собранное»: гастробар на северо-западе Москвы",
-  excerpt:
-    "Онлайн-журнал Marie Claire Maison опубликовал материал о проекте Rib's 48 — бар-реберной студии Clavis у метро «Аэропорт». О пространстве без окон, ярких акцентах и визуальном «вступлении» к меню.",
-  href: "https://mcmaison.ru/interior-hotels-restaurants/plotnoe-temnoe-nemnogo-derzkoe-i-pri-etom-ochen-sobrannoe-gastrobar-na-severo-zapade-moskvy/",
-  hrefLabel: "Читать статью",
-} as const;
+export const HOME_PRESS_OUTLETS: HomePressOutlet[] = [
+  {
+    id: "marie-claire-maison",
+    name: "Marie Claire Maison",
+    href: "https://mcmaison.ru/interior-hotels-restaurants/plotnoe-temnoe-nemnogo-derzkoe-i-pri-etom-ochen-sobrannoe-gastrobar-na-severo-zapade-moskvy/",
+  },
+  {
+    id: "buro-314",
+    name: "BURO 314",
+    href: "https://buro314.ru/interiors/kurort-v-gorode/",
+  },
+];

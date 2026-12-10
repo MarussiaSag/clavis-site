@@ -8,13 +8,15 @@ import { HomeProcessSection } from "@/components/home-process-section";
 import { HomeServicesSection } from "@/components/home-services-section";
 import { HomeTrustPressSection } from "@/components/home-trust-press-section";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
-import { fullWidthSectionHeader, fullWidthSectionX, sectionContentGap } from "@/lib/home-layout";
+import { fullWidthSectionX, sectionContentGap } from "@/lib/home-layout";
+import type { HomeProcessContent } from "@/lib/home-process";
 
 export type HomePageSectionsProps = {
   quoteProjectImage: string;
   archiveProjects: Project[];
   founderImage: string;
   ctaImage: string;
+  processContent: HomeProcessContent;
 };
 
 export function HomePageSections({
@@ -22,24 +24,26 @@ export function HomePageSections({
   archiveProjects,
   founderImage,
   ctaImage,
+  processContent,
 }: HomePageSectionsProps) {
   return (
     <>
       <HomeFounderMagazineSection imageSrc={founderImage} />
 
+      <HomeTrustPressSection />
+
       <RevealOnScroll>
-        <section className="border-b border-[#5c2a2e] bg-[#3d0d0a]">
-          <div className={fullWidthSectionHeader}>
-            <div className="ui-header">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                <h2 className="ui-title text-[#f1ece7]">Портфолио</h2>
-                <Link
-                  href="/portfolio#portfolio-archive"
-                  className="ui-link text-white/70 hover:text-white"
-                >
-                  Посмотреть все
-                </Link>
-              </div>
+        <section className="border-b border-[#d4cdc4] bg-[#f5f1eb]">
+          <div className={`${fullWidthSectionX} pt-12 md:pt-16 lg:pt-20`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+              <h2 className="ui-title text-[#151210]">Портфолио</h2>
+              <Link
+                href="/portfolio#portfolio-archive"
+                className="inline-flex items-center gap-2 text-[12px] font-medium text-[#151210]/70 transition-colors duration-300 hover:text-[#151210] md:text-[13px]"
+              >
+                Все проекты
+                <span aria-hidden>→</span>
+              </Link>
             </div>
           </div>
           <div className={`${sectionContentGap} ${fullWidthSectionX} pb-12 md:pb-16`}>
@@ -92,9 +96,7 @@ export function HomePageSections({
         </RevealOnScroll>
       </section>
 
-      <HomeProcessSection />
-
-      <HomeTrustPressSection />
+      <HomeProcessSection content={processContent} />
 
       <HomeFaqSection />
 

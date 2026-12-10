@@ -99,3 +99,19 @@ model SiteImage {
   url       String
   updatedAt DateTime @updatedAt
 }
+
+model HomeProcessSettings {
+  id        Int      @id @default(1)
+  intro     String
+  updatedAt DateTime @updatedAt
+}
+
+model HomeProcessStep {
+  id          Int      @id @default(autoincrement())
+  sortOrder   Int      @default(0)
+  title       String
+  description String
+  image       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

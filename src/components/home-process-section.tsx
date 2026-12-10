@@ -1,80 +1,187 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useState } from "react";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
-import { splitSectionContainer } from "@/lib/home-layout";
-import { HOME_PROCESS_INTRO, HOME_PROCESS_STEPS } from "@/lib/home-process";
+import { fullWidthSectionX } from "@/lib/home-layout";
+import type { HomeProcessContent, HomeProcessStep } from "@/lib/home-process";
 
-const cellX = "px-0 sm:px-6 md:px-8 lg:px-10";
+type HomeProcessSectionProps = {
+  content: HomeProcessContent;
+};
 
-export function HomeProcessSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const panelId = useId();
-  const activeStep = HOME_PROCESS_STEPS[activeIndex];
+/** Горизонтальная линия-ключ: узнаваемый вал логотипа Clavis. */
+function ProcessKeyNav({
+  steps,
+  activeIndex,
+  onSelect,
+  labelledByPrefix,
+}: {
+  steps: HomeProcessStep[];
+  activeIndex: number;
+  onSelect: (index: number) => void;
+  labelledByPrefix: string;
+}) {
+  const last = Math.max(steps.length - 1, 1);
 
   return (
-    <section className="hidden border-b border-[#5c2a2e] bg-[#3d0d0a] md:block" aria-labelledby="home-process-heading">
-      <div className={`${splitSectionContainer} py-12 md:py-20 lg:py-24`}>
-        <RevealOnScroll once>
-          <div>
-            <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,30%)_minmax(0,70%)] sm:items-start">
-              <h2 id="home-process-heading" className="ui-title text-[#f1ece7]">
-                Процесс работы
-              </h2>
-              <p className={`ui-body mt-3 min-w-0 text-white/55 sm:col-start-2 sm:row-start-1 sm:mt-0 ${cellX}`}>
-                {HOME_PROCESS_INTRO}
-              </p>
-            </div>
-          </div>
+    <div className="relative w-full py-3" role="tablist" aria-label="Этапы процесса">
+      <div className="absolute top-1/2 right-0 left-0 h-px -translate-y-1/2 bg-[#e7d8d1]/45" aria-hidden />
+      <div
+        className="absolute top-1/2 left-0 h-px -translate-y-1/2 bg-[#e7d8d1] transition-[width] duration-500 ease-out"
+        style={{ width: `${(activeIndex / last) * 100}%` }}
+        aria-hidden
+      />
 
-          <div className="mt-0 border-b border-white/15 md:mt-16 lg:mt-20">
-            <div
-              className="-mb-px flex gap-0 overflow-x-auto"
-              role="tablist"
-              aria-label="Этапы процесса работы"
+      <div className="relative flex items-center justify-between">
+        {steps.map((step, index) => {
+          const isActive = index === activeIndex;
+          const isPassed = index <= activeIndex;
+
+          return (
+            <button
+              key={step.id ?? `${step.title}-${index}`}
+              id={`${labelledByPrefix}-tab-${index}`}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-controls={`${labelledByPrefix}-panel`}
+              aria-label={`${String(index + 1).padStart(2, "0")}. ${step.title}`}
+              onClick={() => onSelect(index)}
+              className="group relative z-10 flex h-8 w-8 items-center justify-center"
             >
-              {HOME_PROCESS_STEPS.map((step, index) => {
-                const isActive = index === activeIndex;
-                const tabId = `${panelId}-tab-${index}`;
+              <span
+                className={[
+                  "absolute rounded-full border transition-all duration-300",
+                  isActive
+                    ? "h-7 w-7 border-[#e7d8d1]"
+                    : "h-5 w-5 border-[#e7d8d1]/35 group-hover:border-[#e7d8d1]/65",
+                ].join(" ")}
+                aria-hidden
+              />
+              <span
+                className={[
+                  "rounded-full transition-all duration-300",
+                  isActive
+                    ? "h-2.5 w-2.5 bg-[#e7d8d1]"
+                    : isPassed
+                      ? "h-1.5 w-1.5 bg-[#e7d8d1]/80"
+                      : "h-1.5 w-1.5 bg-[#e7d8d1]/35 group-hover:bg-[#e7d8d1]/60",
+                ].join(" ")}
+                aria-hidden
+              />
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
-                return (
-                  <button
-                    key={step.title}
-                    id={tabId}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-controls={panelId}
-                    onClick={() => setActiveIndex(index)}
-                    className={[
-                      "relative flex min-w-[10.5rem] shrink-0 flex-col items-start gap-3 px-4 pb-5 pt-5 text-left transition-colors duration-300 sm:min-w-[11rem] sm:px-5 sm:pt-0 md:min-w-[12.5rem] lg:px-6",
-                      isActive ? "text-[#f1ece7]" : "text-white/35 hover:text-white/55",
-                    ].join(" ")}
-                  >
-                    <span className="font-mono text-xs tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="font-serif text-[1.45rem] font-semibold leading-tight tracking-[-0.02em] sm:text-[1.55rem] md:text-[1.65rem]">
-                      {step.title}
-                    </span>
-                    <span
-                      className={[
-                        "absolute right-4 bottom-0 left-4 h-[3px] transition-opacity duration-300 sm:right-5 sm:left-5 lg:right-6 lg:left-6",
-                        isActive ? "bg-[#a38d83] opacity-100" : "opacity-0",
-                      ].join(" ")}
-                      aria-hidden
-                    />
-                  </button>
-                );
-              })}
-            </div>
+export function HomeProcessSection({ content }: HomeProcessSectionProps) {
+  const steps = content.steps;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const panelId = useId();
+  const safeIndex = Math.min(activeIndex, Math.max(steps.length - 1, 0));
+  const activeStep = steps[safeIndex];
+
+  if (!activeStep) return null;
+
+  return (
+    <section
+      className="border-b border-[#5c2a2e] bg-[#3d0d0a]"
+      aria-labelledby="home-process-heading"
+    >
+      <div className={`${fullWidthSectionX} py-12 md:py-16 lg:py-20`}>
+        <RevealOnScroll once>
+          <div className="mb-8 max-w-2xl md:mb-10 lg:mb-12">
+            <h2 id="home-process-heading" className="ui-title text-[#f1ece7]">
+              Процесс работы
+            </h2>
+            <p className="mt-4 text-[15px] leading-[1.7] text-[#e7d8d1]/70 md:text-base md:leading-[1.72]">
+              {content.intro}
+            </p>
           </div>
 
-          <div
-            id={panelId}
-            role="tabpanel"
-            aria-labelledby={`${panelId}-tab-${activeIndex}`}
-            className="max-w-3xl py-5 md:py-10 lg:py-12"
-          >
-            <p className="ui-body text-white/60">{activeStep.description}</p>
+          <div className="grid items-stretch gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12 xl:gap-16">
+            <div className="flex min-w-0 flex-col">
+              <ProcessKeyNav
+                steps={steps}
+                activeIndex={safeIndex}
+                onSelect={setActiveIndex}
+                labelledByPrefix={panelId}
+              />
+
+              <ul className="mt-8 flex flex-col gap-1 md:mt-10">
+                {steps.map((step, index) => {
+                  const isActive = index === safeIndex;
+                  return (
+                    <li key={step.id ?? `${step.title}-${index}`}>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-controls={`${panelId}-panel`}
+                        onClick={() => setActiveIndex(index)}
+                        className={[
+                          "group flex w-full items-baseline gap-5 py-3 text-left transition-colors duration-300 md:gap-6 md:py-3.5",
+                          isActive ? "text-[#f1ece7]" : "text-[#e7d8d1]/40 hover:text-[#e7d8d1]/70",
+                        ].join(" ")}
+                      >
+                        <span
+                          className={[
+                            "font-serif text-[2rem] font-medium leading-none tracking-[-0.03em] tabular-nums transition-colors duration-300 md:text-[2.35rem]",
+                            isActive ? "text-[#f1ece7]" : "text-[#e7d8d1]/30",
+                          ].join(" ")}
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="font-serif text-[1.35rem] font-semibold leading-tight tracking-[-0.02em] md:text-[1.55rem]">
+                          {step.title}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div
+                id={`${panelId}-panel`}
+                role="tabpanel"
+                aria-labelledby={`${panelId}-tab-${safeIndex}`}
+                className="mt-6 border-t border-[#e7d8d1]/20 pt-6 md:mt-8 md:pt-8"
+              >
+                <p
+                  key={activeStep.title + activeStep.description}
+                  className="max-w-md animate-[fadeIn_400ms_ease-out] text-[15px] leading-[1.7] text-[#e7d8d1]/75 md:text-base md:leading-[1.72]"
+                >
+                  {activeStep.description}
+                </p>
+              </div>
+            </div>
+
+            <div className="relative min-h-[320px] overflow-hidden bg-[#2a0a08] sm:min-h-[420px] lg:min-h-[560px]">
+              {steps.map((step, index) => (
+                <div
+                  key={step.id ?? `${step.title}-${index}`}
+                  className={[
+                    "absolute inset-0 transition-opacity duration-700 ease-out",
+                    index === safeIndex ? "opacity-100" : "opacity-0",
+                  ].join(" ")}
+                  aria-hidden={index !== safeIndex}
+                >
+                  <Image
+                    src={step.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-cover object-center"
+                    priority={index === 0}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-[#3d0d0a]/15" />
+                </div>
+              ))}
+            </div>
           </div>
         </RevealOnScroll>
       </div>

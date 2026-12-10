@@ -1,69 +1,73 @@
-import Link from "next/link";
-import { RevealOnScroll } from "@/components/reveal-on-scroll";
-import { homeSectionPadding } from "@/lib/home-layout";
-import { HOME_PRESS_FEATURE } from "@/lib/home-trust";
+import { fullWidthSectionX } from "@/lib/home-layout";
+import { HOME_PRESS_OUTLETS } from "@/lib/home-trust";
 
-export function HomeTrustPressSection() {
-  const press = HOME_PRESS_FEATURE;
-  const isExternalPressLink = press.href.startsWith("http");
+const PRESS_LOGOS: Record<string, { src: string; width: number; height: number; className: string }> = {
+  "marie-claire-maison": {
+    src: "/logos/press/mcmaison-logo.png",
+    width: 700,
+    height: 160,
+    className: "h-10 w-auto md:h-12 lg:h-[3.25rem]",
+  },
+  "buro-314": {
+    src: "/logos/press/buro314-white.png",
+    width: 1193,
+    height: 299,
+    className: "h-8 w-auto md:h-10 lg:h-11",
+  },
+};
+
+function PressLogo({ id, name }: { id: string; name: string }) {
+  const logo = PRESS_LOGOS[id];
+  if (!logo) return null;
 
   return (
-    <section className="border-b border-[#a38d83] bg-[#f4f1ed]" aria-labelledby="home-trust-heading">
-      <div className={`mx-auto max-w-[1180px] ${homeSectionPadding}`}>
-        <RevealOnScroll once>
-          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-center md:gap-12 lg:gap-16">
-            <header className="space-y-3 md:max-w-sm">
-              <h2
-                id="home-trust-heading"
-                className="font-serif text-3xl leading-[1.06] tracking-[-0.02em] text-[#151210] md:text-4xl"
-              >
-                В прессе
-              </h2>
-              <p className="text-[14px] leading-relaxed text-[#2a2420]/80 md:text-[15px]">
-                Проекты студии и подход к материалу — в профильных изданиях об интерьере и
-                архитектуре.
-              </p>
-            </header>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={logo.src}
+      alt={name}
+      width={logo.width}
+      height={logo.height}
+      className={logo.className}
+    />
+  );
+}
 
-            <article className="group relative border border-[#a38d83]/70 bg-[#fafafa] p-6 md:p-8">
-              <div
-                className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-[#4d131a]/85"
-                aria-hidden
-              />
-              <div className="space-y-4 pl-3 md:pl-4">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <p className="font-serif text-xl tracking-tight text-[#151210] md:text-2xl">
-                    {press.publication}
-                  </p>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#4d131a]/70 md:text-[11px]">
-                    {press.issue}
-                  </p>
-                </div>
-                <h3 className="font-serif text-xl leading-snug text-[#151210] md:text-2xl md:leading-snug">
-                  {press.title}
-                </h3>
-                <p className="text-[14px] leading-[1.72] text-[#2a2420]/88 md:text-[15px]">
-                  {press.excerpt}
-                </p>
-                <Link
-                  href={press.href}
-                  {...(isExternalPressLink
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[#4d131a] transition-colors duration-300 hover:text-[#751f26] md:text-xs md:tracking-[0.28em]"
-                >
-                  {press.hrefLabel}
-                  <span
-                    className="inline-block transition-transform duration-300 group-hover:translate-x-0.5"
-                    aria-hidden
-                  >
-                    →
-                  </span>
-                </Link>
-              </div>
-            </article>
-          </div>
-        </RevealOnScroll>
+export function HomeTrustPressSection() {
+  return (
+    <section
+      className="border-b border-[#5c2a2e] bg-[#3d0d0a]"
+      aria-labelledby="home-press-heading"
+    >
+      <div
+        className={`${fullWidthSectionX} flex flex-col gap-6 py-8 md:flex-row md:items-center md:gap-10 md:py-10 lg:gap-14`}
+      >
+        <h2
+          id="home-press-heading"
+          className="ui-label shrink-0 text-[12px] uppercase text-white md:text-[13px]"
+        >
+          О нас пишут
+        </h2>
+
+        <ul className="grid min-w-0 flex-1 list-none grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-0">
+          {HOME_PRESS_OUTLETS.map((outlet, index) => (
+            <li
+              key={outlet.id}
+              className={`flex items-center justify-center sm:px-8 lg:px-12 ${
+                index > 0 ? "border-t border-white/25 pt-6 sm:border-l sm:border-t-0 sm:pt-0" : ""
+              }`}
+            >
+              <a
+                href={outlet.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[4.5rem] w-full items-center justify-center py-2 transition-opacity duration-300 hover:opacity-75 md:min-h-[5rem]"
+                aria-label={outlet.name}
+              >
+                <PressLogo id={outlet.id} name={outlet.name} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

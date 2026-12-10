@@ -1,5 +1,5 @@
 import type { Viewport } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Golos_Text, Manrope, Playfair_Display } from "next/font/google";
 import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { TelegramFloatButton } from "@/components/telegram-float-button";
@@ -19,6 +19,12 @@ const playfair = Playfair_Display({
   style: ["normal", "italic"],
 });
 
+const golos = Golos_Text({
+  variable: "--font-golos",
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600"],
+});
+
 export const metadata = siteMetadata;
 export const viewport: Viewport = {
   width: "device-width",
@@ -35,7 +41,7 @@ export default async function RootLayout({
   const telegramHref = getTelegramHref(contact);
 
   return (
-    <html lang="ru" className={`${manrope.variable} ${playfair.variable} h-full antialiased`}>
+    <html lang="ru" className={`${manrope.variable} ${playfair.variable} ${golos.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <JsonLd data={[organizationJsonLd(contact), websiteJsonLd()]} />
         {children}

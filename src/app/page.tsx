@@ -5,6 +5,7 @@ import { HomeHeroSlider } from "@/components/home-hero-slider";
 import { heroSlidesFromProjects } from "@/lib/hero-slides";
 import { buildHeroSlidesFromObjectFolders } from "@/lib/object-photos";
 import { getSiteData } from "@/lib/site-data";
+import { getHomeProcess } from "@/lib/home-process";
 import { getSiteImage } from "@/lib/site-images";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +19,7 @@ export default async function Home() {
   const founderImage = await getSiteImage("home.founder");
   const credoImage = await getSiteImage("home.credo");
   const ctaImage = await getSiteImage("home.cta");
+  const processContent = await getHomeProcess();
   const [leadProject, secondProject, thirdProject] = projects;
 
   const showcaseImage = existsSync(join(process.cwd(), "public", "media", "showcase-hero.jpg"))
@@ -60,6 +62,7 @@ export default async function Home() {
           archiveProjects={archiveProjects}
           founderImage={founderImage}
           ctaImage={ctaImage}
+          processContent={processContent}
         />
       </main>
     </div>

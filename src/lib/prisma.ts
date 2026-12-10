@@ -13,6 +13,8 @@ const EXPECTED_MODELS = [
   "project",
   "inquiry",
   "siteImage",
+  "homeProcessSettings",
+  "homeProcessStep",
 ] as const;
 
 /** Fields currently defined on SiteSettings — used to detect a stale generated client. */
@@ -58,6 +60,15 @@ function assertGeneratedClientIsCurrent() {
       `Stale Prisma client for SiteSettings (got: ${fields}). Stop the Next.js server, run \`npx prisma generate\`, then start it again.`,
     );
   }
+
+  const modelNames = new Set(Prisma.dmmf.datamodel.models.map((item) => item.name));
+  for (const name of ["HomeProcessSettings", "HomeProcessStep"] as const) {
+    if (!modelNames.has(name)) {
+      throw new Error(
+        `Stale Prisma client: missing ${name}. Stop the Next.js server, run \`npx prisma generate\`, then start it again.`,
+      );
+    }
+  }
 }
 
 /** Always returns a Prisma client that matches the current generated schema. */
@@ -74,8 +85,14 @@ export function getPrismaClient(): PrismaClient {
   // Recreate without $disconnect(): fire-and-forget disconnect mid-request
   // crashes the query engine with "Response from the Engine was empty".
   const client = createPrismaClient();
+  const sig = modelSignature(client);
+  if (sig !== expected) {
+    throw new Error(
+      `Stale Prisma client instance (got: ${sig}). Stop the Next.js server, run \`npx prisma generate\`, then start it again.`,
+    );
+  }
   globalForPrisma.prisma = client;
-  globalForPrisma.prismaModelSig = modelSignature(client);
+  globalForPrisma.prismaModelSig = sig;
   return client;
 }
 
