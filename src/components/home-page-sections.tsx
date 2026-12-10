@@ -54,21 +54,60 @@ export function HomePageSections({
 
       <HomeServicesSection />
 
-      <section className="grid border-b border-[#a38d83] md:grid-cols-2">
-        <div className="relative order-2 min-h-[460px] overflow-hidden md:order-1 md:min-h-[700px]">
+      <section className="border-b border-[#a38d83] md:grid md:grid-cols-2">
+        {/* Mobile: цитата на фото */}
+        <div className="relative min-h-[560px] overflow-hidden md:hidden">
+          <div
+            className="premium-photo absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${quoteProjectImage})` }}
+          />
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151210]/85 via-[#151210]/40 to-[#151210]/15"
+            aria-hidden
+          />
+          <div className="relative z-10 flex min-h-[560px] flex-col justify-end px-6 py-10">
+            <blockquote className="m-0 flex flex-col gap-5 border-0 p-0">
+              <p className="font-serif text-[1.65rem] italic leading-relaxed tracking-[-0.02em] text-white">
+                «Каждый интерьер имеет свой ключ — он открывает дверь в мир вашего вкуса и стиля»
+              </p>
+              <cite className="block text-[10px] font-medium uppercase not-italic tracking-[0.28em] text-white/70">
+                — Татьяна Кожевникова, основатель
+              </cite>
+            </blockquote>
+            <div className="mt-8 flex flex-col gap-3">
+              <Link
+                href="/portfolio#portfolio-archive"
+                className="inline-flex w-full items-center justify-center gap-2 bg-white px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#151210] transition-opacity duration-300 hover:opacity-85"
+              >
+                Наши проекты
+                <span aria-hidden>→</span>
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex w-full items-center justify-center gap-2 border border-white/80 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-white/10"
+              >
+                Наши услуги
+                <span aria-hidden>→</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop: фото + текст рядом */}
+        <div className="relative hidden min-h-[700px] overflow-hidden md:block">
           <div
             className="premium-photo absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${quoteProjectImage})` }}
           />
         </div>
         <RevealOnScroll
-          className="order-1 flex min-h-[460px] items-center bg-[#f4f1ed] px-6 py-16 md:order-2 md:min-h-[700px] md:px-12 lg:px-16 xl:px-20"
+          className="hidden items-center bg-[#f4f1ed] px-12 py-16 md:flex lg:px-16 xl:px-20"
           delayMs={40}
         >
           <div className="max-w-xl">
             <div className="flex flex-col gap-8">
               <blockquote className="m-0 flex flex-col gap-8 border-0 p-0">
-                <p className="font-serif text-2xl italic leading-relaxed tracking-[-0.02em] text-[#141414] md:text-3xl lg:text-[2.15rem] lg:leading-[1.38]">
+                <p className="font-serif text-3xl italic leading-relaxed tracking-[-0.02em] text-[#141414] lg:text-[2.15rem] lg:leading-[1.38]">
                   «Каждый интерьер имеет свой ключ — он открывает дверь в мир вашего вкуса и стиля»
                 </p>
                 <cite className="block text-[10px] font-medium uppercase not-italic tracking-[0.28em] text-[#6a6a6a] md:text-[11px]">
@@ -76,20 +115,20 @@ export function HomePageSections({
                 </cite>
               </blockquote>
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link
-                href="/portfolio#portfolio-archive"
-                className="inline-flex w-full items-center justify-center gap-2 bg-[#3d0d0a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#4d131a] sm:w-auto md:text-xs"
-              >
-                Наши проекты
-                <span aria-hidden>→</span>
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex w-full items-center justify-center gap-2 border border-[#3d0d0a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#141414] transition-colors duration-300 hover:bg-[#3d0d0a] hover:text-white sm:w-auto md:text-xs"
-              >
-                Наши услуги
-                <span aria-hidden>→</span>
-              </Link>
+                <Link
+                  href="/portfolio#portfolio-archive"
+                  className="inline-flex w-full items-center justify-center gap-2 bg-[#3d0d0a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#4d131a] sm:w-auto md:text-xs"
+                >
+                  Наши проекты
+                  <span aria-hidden>→</span>
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex w-full items-center justify-center gap-2 border border-[#3d0d0a] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#141414] transition-colors duration-300 hover:bg-[#3d0d0a] hover:text-white sm:w-auto md:text-xs"
+                >
+                  Наши услуги
+                  <span aria-hidden>→</span>
+                </Link>
               </div>
             </div>
           </div>

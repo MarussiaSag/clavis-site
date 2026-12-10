@@ -261,24 +261,59 @@ export function ArchiveSwiper({ projects, centered = false }: ArchiveSwiperProps
       </div>
 
       {projects.length > 1 ? (
-        <div className="mt-8 flex items-center justify-center gap-2.5 md:mt-10">
-          {projects.map((project, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <button
-                key={project.id}
-                type="button"
-                aria-label={`Показать проект ${project.title}`}
-                aria-current={isActive ? "true" : undefined}
-                onClick={() => scrollToIndex(index)}
-                className={`h-2 w-2 rounded-full transition-colors duration-300 ${
-                  isActive
-                    ? "bg-[#3d0d0a]"
-                    : "border border-[#cfc7be] bg-transparent hover:border-[#a38d83]"
-                }`}
-              />
-            );
-          })}
+        <div className="mx-auto mt-8 w-full max-w-md py-3 md:mt-10" role="tablist" aria-label="Проекты в портфолио">
+          <div className="relative">
+            <div
+              className="absolute top-1/2 right-0 left-0 h-px -translate-y-1/2 bg-[#3d0d0a]/20"
+              aria-hidden
+            />
+            <div
+              className="absolute top-1/2 left-0 h-px -translate-y-1/2 bg-[#3d0d0a] transition-[width] duration-500 ease-out"
+              style={{
+                width: `${(activeIndex / Math.max(projects.length - 1, 1)) * 100}%`,
+              }}
+              aria-hidden
+            />
+            <div className="relative flex items-center justify-between">
+              {projects.map((project, index) => {
+                const isActive = index === activeIndex;
+                const isPassed = index <= activeIndex;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Показать проект ${project.title}`}
+                    aria-current={isActive ? "true" : undefined}
+                    onClick={() => scrollToIndex(index)}
+                    className="group relative z-10 flex h-8 w-8 items-center justify-center"
+                  >
+                    <span
+                      className={[
+                        "absolute rounded-full border transition-all duration-300",
+                        isActive
+                          ? "h-7 w-7 border-[#3d0d0a]"
+                          : "h-5 w-5 border-[#3d0d0a]/25 group-hover:border-[#3d0d0a]/50",
+                      ].join(" ")}
+                      aria-hidden
+                    />
+                    <span
+                      className={[
+                        "rounded-full transition-all duration-300",
+                        isActive
+                          ? "h-2.5 w-2.5 bg-[#3d0d0a]"
+                          : isPassed
+                            ? "h-1.5 w-1.5 bg-[#3d0d0a]/70"
+                            : "h-1.5 w-1.5 bg-[#3d0d0a]/25 group-hover:bg-[#3d0d0a]/45",
+                      ].join(" ")}
+                      aria-hidden
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       ) : null}
     </div>
